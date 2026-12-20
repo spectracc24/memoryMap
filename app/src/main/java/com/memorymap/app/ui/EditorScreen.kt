@@ -239,6 +239,7 @@ private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Un
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DateField(label: String, value: String, onChange: (String) -> Unit) {
     var show by remember { mutableStateOf(false) }
