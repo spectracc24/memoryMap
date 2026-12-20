@@ -24,9 +24,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.Image
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -206,17 +206,17 @@ fun ExportScreen(projectId: String, onBack: () -> Unit) {
 
             Spacer(Modifier.height(16.dp))
             Button(onClick = { run(Action.SAVE) }, enabled = !busy && validSize, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(12.dp)) {
-                Icon(Icons.Default.Download, null, Modifier.size(20.dp))
+                Icon(Icons.Outlined.Download, null, Modifier.size(20.dp))
                 Text(stringResource(R.string.export_save), Modifier.padding(start = 8.dp))
             }
             Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { run(Action.SHARE) }, enabled = !busy && validSize, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Default.Share, null, Modifier.size(18.dp))
+                    Icon(Icons.Outlined.Share, null, Modifier.size(18.dp))
                     Text(stringResource(R.string.export_share), Modifier.padding(start = 6.dp))
                 }
                 if (format != ExportFormat.PDF) {
                     OutlinedButton(onClick = { run(Action.WALLPAPER) }, enabled = !busy && validSize, modifier = Modifier.weight(1f)) {
-                        Icon(Icons.Default.Image, null, Modifier.size(18.dp))
+                        Icon(Icons.Outlined.Image, null, Modifier.size(18.dp))
                         Text(stringResource(R.string.export_wallpaper), Modifier.padding(start = 6.dp))
                     }
                 }
