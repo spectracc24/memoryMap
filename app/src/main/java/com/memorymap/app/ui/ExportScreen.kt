@@ -6,6 +6,7 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -171,7 +172,7 @@ fun ExportScreen(projectId: String, onBack: () -> Unit) {
         }
     ) { pad ->
         Column(Modifier.padding(pad).padding(horizontal = 16.dp).verticalScroll(rememberScrollState())) {
-            Box(Modifier.fillMaxWidth().height(340.dp).background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(16.dp)).padding(10.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.fillMaxWidth().height(340.dp).background(MaterialTheme.colorScheme.background, RoundedCornerShape(16.dp)).border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp)).padding(10.dp), contentAlignment = Alignment.Center) {
                 val b = preview
                 if (b != null) Image(b, stringResource(R.string.preview_desc), Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
                 else CircularProgressIndicator()
@@ -204,7 +205,7 @@ fun ExportScreen(projectId: String, onBack: () -> Unit) {
             if (format == ExportFormat.PDF) Text(stringResource(R.string.export_pdf_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(top = 4.dp))
 
             Spacer(Modifier.height(16.dp))
-            Button(onClick = { run(Action.SAVE) }, enabled = !busy && validSize, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(16.dp)) {
+            Button(onClick = { run(Action.SAVE) }, enabled = !busy && validSize, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(12.dp)) {
                 Icon(Icons.Default.Download, null, Modifier.size(20.dp))
                 Text(stringResource(R.string.export_save), Modifier.padding(start = 8.dp))
             }
