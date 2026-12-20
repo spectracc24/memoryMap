@@ -120,11 +120,11 @@ fun LocationScreen(onBack: () -> Unit, onDone: (String, Boolean) -> Unit) {
                 Text(stringResource(R.string.loc_prompt), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             } else {
                 Text(vm.placeName.ifBlank { stringResource(R.string.loc_selected_point) }, style = MaterialTheme.typography.titleLarge)
-                Text(GeoMath.formatCoords(vm.lat, vm.lon), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.outline)
+                Text(GeoMath.formatCoords(vm.lat, vm.lon), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
                 Spacer(Modifier.height(10.dp))
                 MapPreview(
                     data = vm.mapData, lat = vm.lat, lon = vm.lon, radiusM = vm.radius,
-                    style = MapStyles.get("minimal"), markerColor = 0xFFC4553B.toInt(),
+                    style = MapStyles.get("minimal"), markerColor = 0xFFC85A32.toInt(),
                     onPan = { e, n -> vm.pan(e, n) }, modifier = Modifier.fillMaxWidth()
                 )
                 Text(stringResource(R.string.loc_drag_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(top = 6.dp))
@@ -136,7 +136,7 @@ fun LocationScreen(onBack: () -> Unit, onDone: (String, Boolean) -> Unit) {
                 Spacer(Modifier.height(8.dp))
                 Button(
                     onClick = { scope.launch { val id = vm.confirm(defName, defTitle); onDone(id, vm.pid == null) } },
-                    modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(18.dp)
+                    modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(12.dp)
                 ) { Text(stringResource(R.string.action_continue)) }
             }
             Spacer(Modifier.height(24.dp))
