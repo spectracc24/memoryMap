@@ -103,7 +103,7 @@ class ProjectRepository(private val ctx: Context) {
      * Copies a picked photo into the project's private folder (max 3000 px, EXIF rotation applied).
      * The original is never modified and nothing is uploaded.
      */
-    fun importPhoto(projectId: String, uri: Uri): PhotoItem? {
+    fun importPhoto(projectId: String, uri: Uri, harmonize: Boolean = false): PhotoItem? {
         val cr = ctx.contentResolver
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         cr.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
@@ -120,6 +120,12 @@ class ProjectRepository(private val ctx: Context) {
         val dir = photosDir(projectId).apply { mkdirs() }
         val name = UUID.randomUUID().toString() + ".jpg"
         FileOutputStream(File(dir, name)).use { out.compress(Bitmap.CompressFormat.JPEG, 92, it) }
-        return PhotoItem(file = name)
+        return PhotoItem(file = name, harmonize = harmonize)
+    }
+
+    fun deletePhoto(projectId: String, fileName: String) {
+        val safeName = File(fileName).name
+        File(photosDir(projectId), safeName).delete()
+        PhotoCache.clear()
     }
 }
