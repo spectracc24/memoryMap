@@ -185,13 +185,13 @@ class EditorViewModel(app: Application, handle: SavedStateHandle) : AndroidViewM
         it.copy(lat = la, lon = lo)
     }
 
-    fun addPhotos(uris: List<Uri>) {
+    fun addPhotos(uris: List<Uri>, harmonize: Boolean = false) {
         val cur = project ?: return
         val room = 6 - cur.photos.size
         if (room <= 0 || uris.isEmpty()) return
         viewModelScope.launch {
             importing = true
-            val items = withContext(Dispatchers.IO) { uris.take(room).mapNotNull { runCatching { repo.importPhoto(id, it) }.getOrNull() } }
+            val items = withContext(Dispatchers.IO) { uris.take(room).mapNotNull { runCatching { repo.importPhoto(id, it, harmonize) }.getOrNull() } }
             importing = false
             if (items.isNotEmpty()) {
                 update { it.copy(photos = it.photos + items) }
@@ -208,6 +208,22 @@ class EditorViewModel(app: Application, handle: SavedStateHandle) : AndroidViewM
             if (item != null) update { p ->
                 p.copy(photos = p.photos.mapIndexed { i, old -> if (i == index) old.copy(file = item.file, zoom = 1f, offsetX = 0f, offsetY = 0f, rotation = 0f) else old })
             }
+        }
+    }
+
+    fun deletePhoto(index: Int) {
+        val cur = project ?: return
+        val item = cur.photos.getOrNull(index) ?: return
+        update { p -> p.copy(photos = p.photos.filterIndexed { i, _ -> i != index }) }
+        if (selectedPhoto >= (project?.photos?.size ?: 0)) selectedPhoto = ((project?.photos?.size ?: 1) - 1).coerceAtLeast(0)
+        viewModelScope.launch(Dispatchers.IO) { repo.deletePhoto(id, item.file) }
+    }
+
+    fun panPhoto(index: Int, dx: Float, dy: Float) {
+        update("photo-pan-$index") { p ->
+            p.copy(photos = p.photos.mapIndexed { i, photo ->
+                if (i == index) photo.copy(offsetX = (photo.offsetX + dx).coerceIn(-1f, 1f), offsetY = (photo.offsetY + dy).coerceIn(-1f, 1f)) else photo
+            })
         }
     }
 
