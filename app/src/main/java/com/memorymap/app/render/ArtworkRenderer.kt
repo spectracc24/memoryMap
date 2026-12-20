@@ -209,7 +209,7 @@ object ArtworkRenderer {
             MapRenderer.draw(canvas, content, focus, data, k.style, k.p.lat, k.p.lon, k.p.radiusM)
             if (k.p.showMarker) {
                 val ms = min(focus.width(), focus.height()) * 0.075f
-                MarkerRenderer.draw(canvas, k.p.marker, focus.centerX(), focus.centerY(), ms, k.accent, 0xFFFFFFFF.toInt())
+                MarkerRenderer.draw(canvas, k.p.marker, focus.centerX(), focus.centerY(), ms, 0xFFC85A32.toInt(), 0xFFFFFFFF.toInt())
             }
         }
         if (polaroid && k.showPlaceLine) {
