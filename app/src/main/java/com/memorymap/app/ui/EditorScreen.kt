@@ -163,7 +163,7 @@ fun EditorScreen(onBack: () -> Unit, onExport: (String) -> Unit, onChangeLocatio
                 p = p, map = vm.mapData, panEnabled = tab == EditorTab.MAP, onPan = { e, n -> vm.pan(e, n) },
                 modifier = Modifier.weight(1f).fillMaxWidth().padding(12.dp)
             )
-            Surface(tonalElevation = 3.dp, shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)) {
+            Surface(tonalElevation = 0.dp, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)) {
                 Column {
                     ScrollableTabRow(selectedTabIndex = tab.ordinal, edgePadding = 8.dp, containerColor = androidx.compose.ui.graphics.Color.Transparent) {
                         EditorTab.values().forEach { t ->
@@ -221,7 +221,7 @@ private fun ArtworkPreview(p: Project, map: MapData?, panEnabled: Boolean, onPan
                 }
             }
         } else Modifier
-        Box(Modifier.size(wDp, hDp).shadow(6.dp, RoundedCornerShape(2.dp)).then(dragMod)) {
+        Box(Modifier.size(wDp, hDp).shadow(1.dp, RoundedCornerShape(2.dp)).then(dragMod)) {
             val b = img
             if (b != null) Image(b, stringResource(R.string.preview_desc), Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
             else CircularProgressIndicator(Modifier.align(Alignment.Center))
@@ -372,7 +372,7 @@ private fun PhotosTab(vm: EditorViewModel, p: Project) {
                     value = withContext(Dispatchers.IO) { PhotoCache.get(File(Services.repo.photosDir(p.id), file), 240)?.asImageBitmap() }
                 }
                 Box(
-                    Modifier.size(64.dp).clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceVariant)
+                    Modifier.size(64.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceVariant)
                         .border(BorderStroke(if (i == idx) 3.dp else 1.dp, if (i == idx) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)), RoundedCornerShape(10.dp))
                         .clickable { vm.selectedPhoto = i }
                 ) { thumb?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) } }
