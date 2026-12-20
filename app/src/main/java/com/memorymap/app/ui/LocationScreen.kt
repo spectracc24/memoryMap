@@ -20,10 +20,10 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.MyLocation
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.MyLocation
+import androidx.compose.material.icons.outlined.Place
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -88,14 +88,14 @@ fun LocationScreen(onBack: () -> Unit, onDone: (String, Boolean) -> Unit) {
                 value = vm.query, onValueChange = { vm.query = it },
                 modifier = Modifier.fillMaxWidth(), singleLine = true,
                 label = { Text(stringResource(R.string.loc_search_hint)) },
-                trailingIcon = { IconButton(onClick = { vm.search() }) { Icon(Icons.Default.Search, stringResource(R.string.loc_search)) } },
+                trailingIcon = { IconButton(onClick = { vm.search() }) { Icon(Icons.Outlined.Search, stringResource(R.string.loc_search)) } },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { vm.search() })
             )
             if (vm.busy) CircularProgressIndicator(Modifier.padding(top = 10.dp).size(24.dp), strokeWidth = 2.dp)
             vm.results.forEach { r ->
                 Row(Modifier.fillMaxWidth().clickable { vm.choose(r) }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.Place, null, tint = MaterialTheme.colorScheme.primary)
+                    Icon(Icons.Outlined.Place, null, tint = MaterialTheme.colorScheme.primary)
                     Column(Modifier.padding(start = 12.dp)) {
                         Text(r.name, style = MaterialTheme.typography.titleMedium)
                         Text(r.display, style = MaterialTheme.typography.bodyMedium, maxLines = 2, color = MaterialTheme.colorScheme.outline)
@@ -106,11 +106,11 @@ fun LocationScreen(onBack: () -> Unit, onDone: (String, Boolean) -> Unit) {
 
             Row(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { if (hasPermission()) vm.useGps() else rationale = true }, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Default.MyLocation, null, Modifier.size(18.dp))
+                    Icon(Icons.Outlined.MyLocation, null, Modifier.size(18.dp))
                     Text(stringResource(R.string.loc_use_gps), Modifier.padding(start = 6.dp))
                 }
                 OutlinedButton(onClick = { coordsDialog = true }, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Default.Edit, null, Modifier.size(18.dp))
+                    Icon(Icons.Outlined.Edit, null, Modifier.size(18.dp))
                     Text(stringResource(R.string.loc_enter_coords), Modifier.padding(start = 6.dp))
                 }
             }
