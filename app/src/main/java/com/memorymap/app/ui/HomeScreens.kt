@@ -1,6 +1,7 @@
 package com.memorymap.app.ui
 
 import android.graphics.BitmapFactory
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -32,6 +33,7 @@ import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -97,7 +99,7 @@ fun HomeScreen(onCreate: () -> Unit, onOpen: (String) -> Unit, onSettings: () ->
                 }
                 Text(stringResource(R.string.home_tagline), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(16.dp))
-                Button(onClick = onCreate, modifier = Modifier.fillMaxWidth().height(60.dp), shape = RoundedCornerShape(20.dp)) {
+                Button(onClick = onCreate, modifier = Modifier.fillMaxWidth().height(60.dp), shape = RoundedCornerShape(12.dp)) {
                     Icon(Icons.Default.Add, null)
                     Text(stringResource(R.string.home_create), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleMedium)
                 }
@@ -155,7 +157,7 @@ private fun ProjectCard(p: Project, onClick: () -> Unit, onRename: () -> Unit, o
         value = withContext(Dispatchers.IO) { BitmapFactory.decodeFile(Services.repo.thumbFile(p.id).path)?.asImageBitmap() }
     }
     var menu by remember { mutableStateOf(false) }
-    Card(Modifier.fillMaxWidth().clickable(onClick = onClick), shape = RoundedCornerShape(18.dp)) {
+    Card(Modifier.fillMaxWidth().clickable(onClick = onClick), shape = RoundedCornerShape(16.dp), border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
         Box(Modifier.fillMaxWidth().aspectRatio(0.9f).background(MaterialTheme.colorScheme.surfaceVariant), contentAlignment = Alignment.Center) {
             val t = thumb
             if (t != null) Image(t, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
