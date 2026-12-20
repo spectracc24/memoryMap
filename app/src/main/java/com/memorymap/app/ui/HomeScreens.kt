@@ -216,7 +216,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
             }
         }
         Spacer(Modifier.height(20.dp))
-        Button(onClick = { if (index < pages.lastIndex) index++ else onDone() }, modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(18.dp)) {
+        Button(onClick = { if (index < pages.lastIndex) index++ else onDone() }, modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(12.dp)) {
             Text(stringResource(if (index < pages.lastIndex) R.string.ob_next else R.string.ob_start))
         }
     }
