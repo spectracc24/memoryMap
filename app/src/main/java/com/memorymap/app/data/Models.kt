@@ -18,12 +18,13 @@ data class PhotoItem(
     val offsetY: Float = 0f,
     val rotation: Float = 0f,
     val brightness: Float = 0f,
-    val filter: String = "none"
+    val filter: String = "none",
+    val harmonize: Boolean = false
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
         put("id", id); put("file", file); put("caption", caption)
         put("zoom", zoom.toDouble()); put("offsetX", offsetX.toDouble()); put("offsetY", offsetY.toDouble())
-        put("rotation", rotation.toDouble()); put("brightness", brightness.toDouble()); put("filter", filter)
+        put("rotation", rotation.toDouble()); put("brightness", brightness.toDouble()); put("filter", filter); put("harmonize", harmonize)
     }
 
     companion object {
@@ -36,7 +37,8 @@ data class PhotoItem(
             offsetY = o.optDouble("offsetY", 0.0).toFloat(),
             rotation = o.optDouble("rotation", 0.0).toFloat(),
             brightness = o.optDouble("brightness", 0.0).toFloat(),
-            filter = o.optString("filter", "none")
+            filter = o.optString("filter", "none"),
+            harmonize = o.optBoolean("harmonize", false)
         )
     }
 }
