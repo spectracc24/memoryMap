@@ -143,6 +143,14 @@
     <string name="perm_loc_title">Use your location?</string>
     <string name="permissions_body"># Permissions Memory Map asks for\n\nInternet: needed to download map data and search for places. Always granted by Android, never prompted.\n\nLocation (approximate or precise): only if you tap \"My location\". You will see an explanation first. If you deny it, nothing breaks: search for a place or enter coordinates.\n\n# What the app does not need\n\nNo access to your whole photo library: photos are chosen with the system photo picker, and the app only receives the ones you tap. No storage permission: exports use the system\'s own mechanisms. No contacts, camera, microphone or background location.</string>
     <string name="photos_add">Add photos</string>
+    <string name="photos_choose">Choose photos</string>
+    <string name="photos_drag_hint">Drag the photo directly in the artwork preview to reposition it.</string>
+    <string name="photos_harmonize">Harmonize photo colors</string>
+    <string name="photos_harmonize_note">Applies a gentle, warm and slightly softened treatment so photos sit more naturally with the map and artwork. You can change this later.</string>
+    <string name="photos_import_note">Choose whether new photos should receive a subtle color treatment before selecting them.</string>
+    <string name="photos_import_title">Add photos</string>
+    <string name="photos_remove">Remove photo</string>
+    <string name="photos_reset">Reset framing</string>
     <string name="photos_brightness">Brightness</string>
     <string name="photos_caption">Caption</string>
     <string name="photos_empty">No photos yet. You can also make a beautiful map-only artwork.</string>
