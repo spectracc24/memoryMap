@@ -234,8 +234,17 @@ object ArtworkRenderer {
     // ---------------------------------------------------------------- photos
 
     private fun colorFilterFor(item: PhotoItem): ColorFilter? {
-        if (item.filter == "none" && item.brightness == 0f) return null
+        if (!item.harmonize && item.filter == "none" && item.brightness == 0f) return null
         val cm = ColorMatrix()
+        if (item.harmonize) {
+            cm.setSaturation(0.86f)
+            cm.postConcat(ColorMatrix(floatArrayOf(
+                1.02f, 0f, 0f, 0f, 3f,
+                0f, 1f, 0f, 0f, 1f,
+                0f, 0f, 0.97f, 0f, -2f,
+                0f, 0f, 0f, 1f, 0f
+            )))
+        }
         when (item.filter) {
             "mono" -> cm.setSaturation(0f)
             "vivid" -> cm.setSaturation(1.4f)
@@ -263,7 +272,7 @@ object ArtworkRenderer {
         val slackY = max(0f, (bmp.height * s - rect.height()) / 2f)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply { colorFilter = colorFilterFor(item) }
         canvas.save()
-        canvas.translate(rect.centerX() + item.offsetX * slackX, rect.centerY() + item.offsetY * slackY)
+        canvas.translate(rect.centerX() + item.offsetX * max(slackX, rect.width() * 0.18f), rect.centerY() + item.offsetY * max(slackY, rect.height() * 0.18f))
         canvas.rotate(item.rotation)
         canvas.scale(s, s)
         canvas.drawBitmap(bmp, -bmp.width / 2f, -bmp.height / 2f, paint)
