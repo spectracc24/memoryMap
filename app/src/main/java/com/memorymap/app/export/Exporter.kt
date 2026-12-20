@@ -51,6 +51,10 @@ object Presets {
         Preset("a5", R.string.preset_a5, PresetGroup.PRINT, 1748, 2480, 300),
         Preset("a4", R.string.preset_a4, PresetGroup.PRINT, 2480, 3508, 300),
         Preset("a3", R.string.preset_a3, PresetGroup.PRINT, 3508, 4961, 300)
+        ,Preset("shirt_front", R.string.preset_shirt_front, PresetGroup.PRINT, 4500, 5400, 300)
+        ,Preset("sweater_front", R.string.preset_sweater_front, PresetGroup.PRINT, 4500, 5400, 300)
+        ,Preset("mug_wrap", R.string.preset_mug_wrap, PresetGroup.PRINT, 2700, 900, 300)
+        ,Preset("tumbler_wrap", R.string.preset_tumbler_wrap, PresetGroup.PRINT, 2700, 900, 300)
     )
 
     fun get(id: String, customW: Int, customH: Int): Preset {
