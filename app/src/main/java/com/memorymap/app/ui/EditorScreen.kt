@@ -41,6 +41,7 @@ import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.outlined.TextFields
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
@@ -128,6 +129,12 @@ fun EditorScreen(onBack: () -> Unit, onExport: (String) -> Unit, onChangeLocatio
     val snack = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val savedMsg = stringResource(R.string.draft_saved)
+    var showPhotoImportOptions by remember { mutableStateOf(false) }
+    var harmonizeNewPhotos by remember { mutableStateOf(true) }
+    val imageOnly = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+    val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(6)) { uris ->
+        vm.addPhotos(uris, harmonizeNewPhotos)
+    }
 
     fun leave() { vm.saveNow(); onBack() }
     BackHandler { leave() }
@@ -141,6 +148,28 @@ fun EditorScreen(onBack: () -> Unit, onExport: (String) -> Unit, onChangeLocatio
             }
         }
         return
+    }
+
+    if (showPhotoImportOptions) {
+        AlertDialog(
+            onDismissRequest = { showPhotoImportOptions = false },
+            title = { Text(stringResource(R.string.photos_import_title)) },
+            text = {
+                Column {
+                    Text(stringResource(R.string.photos_import_note), style = MaterialTheme.typography.bodyMedium)
+                    Spacer(Modifier.height(12.dp))
+                    SwitchRow(stringResource(R.string.photos_harmonize), harmonizeNewPhotos) { harmonizeNewPhotos = it }
+                    Text(stringResource(R.string.photos_harmonize_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            },
+            confirmButton = {
+                Button(onClick = {
+                    showPhotoImportOptions = false
+                    photoPicker.launch(imageOnly)
+                }, shape = RoundedCornerShape(12.dp)) { Text(stringResource(R.string.photos_choose)) }
+            },
+            dismissButton = { TextButton(onClick = { showPhotoImportOptions = false }) { Text(stringResource(R.string.action_cancel)) } }
+        )
     }
 
     Scaffold(
@@ -161,6 +190,8 @@ fun EditorScreen(onBack: () -> Unit, onExport: (String) -> Unit, onChangeLocatio
         Column(Modifier.padding(pad).fillMaxSize()) {
             ArtworkPreview(
                 p = p, map = vm.mapData, panEnabled = tab == EditorTab.MAP, onPan = { e, n -> vm.pan(e, n) },
+                photoPanEnabled = tab == EditorTab.PHOTOS, selectedPhoto = vm.selectedPhoto,
+                onPhotoPan = { dx, dy -> vm.panPhoto(vm.selectedPhoto, dx, dy) },
                 modifier = Modifier.weight(1f).fillMaxWidth().padding(12.dp)
             )
             Surface(tonalElevation = 0.dp, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)) {
@@ -177,9 +208,9 @@ fun EditorScreen(onBack: () -> Unit, onExport: (String) -> Unit, onChangeLocatio
                     Column(Modifier.fillMaxWidth().heightIn(max = 300.dp).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) {
                         when (tab) {
                             EditorTab.TEMPLATE -> TemplateTab(p, vm.mapData) { vm.applyTemplate(it) }
-                            EditorTab.MAP -> MapTab(vm, p, onChangeLocation)
+                            EditorTab.MAP -> MapTab(vm, p, onChangeLocation) { showPhotoImportOptions = true }
                             EditorTab.TEXT -> TextTab(vm, p)
-                            EditorTab.PHOTOS -> PhotosTab(vm, p)
+                            EditorTab.PHOTOS -> PhotosTab(vm, p) { showPhotoImportOptions = true }
                             EditorTab.STYLE -> StyleTab(vm, p)
                         }
                         Spacer(Modifier.height(12.dp))
@@ -193,7 +224,7 @@ fun EditorScreen(onBack: () -> Unit, onExport: (String) -> Unit, onChangeLocatio
 // ------------------------------------------------------------------ preview
 
 @Composable
-private fun ArtworkPreview(p: Project, map: MapData?, panEnabled: Boolean, onPan: (Double, Double) -> Unit, modifier: Modifier) {
+private fun ArtworkPreview(p: Project, map: MapData?, panEnabled: Boolean, onPan: (Double, Double) -> Unit, photoPanEnabled: Boolean, selectedPhoto: Int, onPhotoPan: (Float, Float) -> Unit, modifier: Modifier) {
     val preset = Presets.get(p.presetId, p.customW, p.customH)
     val aspect = preset.w.toFloat() / preset.h
     val bw = if (aspect >= 1f) 1100 else (1100 * aspect).toInt().coerceAtLeast(200)
@@ -206,18 +237,23 @@ private fun ArtworkPreview(p: Project, map: MapData?, panEnabled: Boolean, onPan
     }
     val latest by rememberUpdatedState(p)
     val panCb by rememberUpdatedState(onPan)
+    val photoPanCb by rememberUpdatedState(onPhotoPan)
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         val scale = min(constraints.maxWidth.toFloat() / bw, constraints.maxHeight.toFloat() / bh)
         val wDp = with(LocalDensity.current) { (bw * scale).toDp() }
         val hDp = with(LocalDensity.current) { (bh * scale).toDp() }
-        val dragMod = if (panEnabled) Modifier.pointerInput(scale) {
+        val dragMod = if (panEnabled || photoPanEnabled) Modifier.pointerInput(scale, panEnabled, photoPanEnabled, selectedPhoto) {
             detectDragGestures { change, drag ->
                 change.consume()
-                val cur = latest
-                val side = Look(cur, bw.toFloat(), bh.toFloat()).mapSide
-                if (side > 1f) {
-                    val mpp = 2.0 * cur.radiusM / side
-                    panCb(-(drag.x / scale) * mpp, (drag.y / scale) * mpp)
+                if (photoPanEnabled) {
+                    photoPanCb((drag.x / size.width.toFloat()) * 2f, (drag.y / size.height.toFloat()) * 2f)
+                } else {
+                    val cur = latest
+                    val side = Look(cur, bw.toFloat(), bh.toFloat()).mapSide
+                    if (side > 1f) {
+                        val mpp = 2.0 * cur.radiusM / side
+                        panCb(-(drag.x / scale) * mpp, (drag.y / scale) * mpp)
+                    }
                 }
             }
         } else Modifier
@@ -293,11 +329,14 @@ private fun TemplateTab(p: Project, map: MapData?, onPick: (String) -> Unit) {
 }
 
 @Composable
-private fun MapTab(vm: EditorViewModel, p: Project, onChangeLocation: (String) -> Unit) {
+private fun MapTab(vm: EditorViewModel, p: Project, onChangeLocation: (String) -> Unit, onAddPhotos: () -> Unit) {
     val t = Templates.get(p.templateId)
     MapStatusBanner(vm.mapState, onRetry = { vm.retryMap() })
     Text(stringResource(R.string.map_drag_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.outline)
-    OutlinedButton(onClick = { onChangeLocation(p.id) }, modifier = Modifier.padding(top = 6.dp)) { Text(stringResource(R.string.map_change_location)) }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
+        OutlinedButton(onClick = { onChangeLocation(p.id) }) { Text(stringResource(R.string.map_change_location)) }
+        OutlinedButton(onClick = onAddPhotos, enabled = p.photos.size < 6) { Icon(Icons.Default.AddPhotoAlternate, null, Modifier.size(18.dp)); Text(stringResource(R.string.photos_add), Modifier.padding(start = 6.dp)) }
+    }
     LabeledSlider(stringResource(R.string.map_zoom), Zoom.toSlider(p.radiusM), 0f..1f, Zoom.label(p.radiusM)) { s -> vm.update("zoom") { it.copy(radiusM = Zoom.toRadius(s)) } }
 
     SectionLabel(stringResource(R.string.map_style))
@@ -348,14 +387,12 @@ private fun TextTab(vm: EditorViewModel, p: Project) {
 }
 
 @Composable
-private fun PhotosTab(vm: EditorViewModel, p: Project) {
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(6)) { uris -> vm.addPhotos(uris) }
+private fun PhotosTab(vm: EditorViewModel, p: Project, onAddPhotos: () -> Unit) {
     val single = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) vm.replacePhoto(vm.selectedPhoto, uri) }
-    val imageOnly = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
     val idx = vm.selectedPhoto.coerceIn(0, (p.photos.size - 1).coerceAtLeast(0))
 
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Button(onClick = { picker.launch(imageOnly) }, enabled = p.photos.size < 6 && !vm.importing) {
+        Button(onClick = onAddPhotos, enabled = p.photos.size < 6 && !vm.importing) {
             Icon(Icons.Default.AddPhotoAlternate, null, Modifier.size(18.dp))
             Text(stringResource(R.string.photos_add), Modifier.padding(start = 6.dp))
         }
@@ -383,7 +420,9 @@ private fun PhotosTab(vm: EditorViewModel, p: Project) {
             pr.copy(photos = pr.photos.mapIndexed { i, ph -> if (i == idx) f(ph) else ph })
         }
         OutlinedTextField(photo.caption, { v -> upd("cap") { it.copy(caption = v.take(60)) } }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(stringResource(R.string.photos_caption)) })
-        LabeledSlider(stringResource(R.string.photos_zoom), photo.zoom, 1f..3f) { v -> upd("z") { it.copy(zoom = v) } }
+        Text(stringResource(R.string.photos_drag_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary, modifier = Modifier.padding(top = 4.dp))
+        LabeledSlider(stringResource(R.string.photos_zoom), photo.zoom, 0.65f..3f) { v -> upd("z") { it.copy(zoom = v) } }
+        SwitchRow(stringResource(R.string.photos_harmonize), photo.harmonize) { v -> upd("harmonize") { it.copy(harmonize = v) } }
         LabeledSlider(stringResource(R.string.photos_move_x), photo.offsetX, -1f..1f) { v -> upd("x") { it.copy(offsetX = v) } }
         LabeledSlider(stringResource(R.string.photos_move_y), photo.offsetY, -1f..1f) { v -> upd("y") { it.copy(offsetY = v) } }
         LabeledSlider(stringResource(R.string.photos_rotate), photo.rotation, -45f..45f) { v -> upd("r") { it.copy(rotation = v) } }
@@ -403,11 +442,9 @@ private fun PhotosTab(vm: EditorViewModel, p: Project) {
                 vm.update { pr -> pr.copy(photos = pr.photos.toMutableList().also { l -> val t = l[idx]; l[idx] = l[idx + 1]; l[idx + 1] = t }) }
                 vm.selectedPhoto = idx + 1
             }) { Text(stringResource(R.string.photos_move_right)) }
-            TextButton(onClick = { single.launch(imageOnly) }) { Text(stringResource(R.string.photos_replace)) }
-            TextButton(onClick = {
-                vm.update { pr -> pr.copy(photos = pr.photos.filterIndexed { i, _ -> i != idx }) }
-                vm.selectedPhoto = (idx - 1).coerceAtLeast(0)
-            }) { Text(stringResource(R.string.action_delete)) }
+            TextButton(onClick = { single.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) { Text(stringResource(R.string.photos_replace)) }
+            TextButton(onClick = { upd("reset") { it.copy(zoom = 1f, offsetX = 0f, offsetY = 0f, rotation = 0f) } }) { Text(stringResource(R.string.photos_reset)) }
+            OutlinedButton(onClick = { vm.deletePhoto(idx) }) { Text(stringResource(R.string.photos_remove)) }
         }
     }
     SectionLabel(stringResource(R.string.photos_shape))
