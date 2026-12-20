@@ -95,7 +95,7 @@ fun SettingsScreen(onBack: () -> Unit, onDoc: (String) -> Unit) {
 
 @Composable
 private fun Header(text: String) =
-    Text(text, Modifier.padding(start = 16.dp, top = 12.dp, bottom = 4.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+    Text(text, Modifier.padding(start = 16.dp, top = 12.dp, bottom = 4.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary)
 
 @Composable
 private fun Choice(label: String, selected: Boolean, onClick: () -> Unit) {
