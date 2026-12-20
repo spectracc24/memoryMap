@@ -215,7 +215,8 @@ class EditorViewModel(app: Application, handle: SavedStateHandle) : AndroidViewM
         val cur = project ?: return
         val item = cur.photos.getOrNull(index) ?: return
         update { p -> p.copy(photos = p.photos.filterIndexed { i, _ -> i != index }) }
-        if (selectedPhoto >= (project?.photos?.size ?: 0)) selectedPhoto = ((project?.photos?.size ?: 1) - 1).coerceAtLeast(0)
+        if (index < selectedPhoto) selectedPhoto--
+        else if (selectedPhoto >= (project?.photos?.size ?: 0)) selectedPhoto = ((project?.photos?.size ?: 1) - 1).coerceAtLeast(0)
         viewModelScope.launch(Dispatchers.IO) { repo.deletePhoto(id, item.file) }
     }
 
