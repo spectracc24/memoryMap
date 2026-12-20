@@ -35,12 +35,12 @@ import androidx.compose.material.icons.automirrored.filled.Redo
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.AddPhotoAlternate
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Dashboard
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material.icons.outlined.Dashboard
+import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.TextFields
+import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
@@ -112,11 +112,11 @@ import java.time.ZoneOffset
 import kotlin.math.min
 
 private enum class EditorTab(val icon: androidx.compose.ui.graphics.vector.ImageVector, val label: Int) {
-    TEMPLATE(Icons.Default.Dashboard, R.string.tab_template),
-    MAP(Icons.Default.Map, R.string.tab_map),
-    TEXT(Icons.Default.TextFields, R.string.tab_text),
-    PHOTOS(Icons.Default.PhotoLibrary, R.string.tab_photos),
-    STYLE(Icons.Default.Palette, R.string.tab_style)
+    TEMPLATE(Icons.Outlined.Dashboard, R.string.tab_template),
+    MAP(Icons.Outlined.Map, R.string.tab_map),
+    TEXT(Icons.Outlined.TextFields, R.string.tab_text),
+    PHOTOS(Icons.Outlined.PhotoLibrary, R.string.tab_photos),
+    STYLE(Icons.Outlined.Palette, R.string.tab_style)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
