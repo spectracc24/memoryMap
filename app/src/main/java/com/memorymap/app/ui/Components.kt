@@ -57,8 +57,8 @@ import kotlinx.coroutines.withContext
 
 @Composable
 fun SectionLabel(text: String) {
-    Text(text, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(top = 14.dp, bottom = 4.dp))
+    Text(text, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary,
+        modifier = Modifier.padding(top = 16.dp, bottom = 6.dp))
 }
 
 @Composable
@@ -83,7 +83,7 @@ fun <T> ChoiceChips(options: List<Pair<T, String>>, selected: T?, onSelect: (T) 
 }
 
 val SwatchPalette: List<Int> = listOf(
-    0xFFFFFFFF, 0xFFFBF3E4, 0xFFE8D9C0, 0xFFF6D5DA, 0xFFD1566E, 0xFFC0392B, 0xFFE67E22, 0xFFE8B04B, 0xFFF2D96B,
+    0xFFFAF7F2, 0xFFFFFFFF, 0xFFC85A32, 0xFF24475A, 0xFFE09F3E, 0xFFE6E0D6, 0xFFFBF3E4, 0xFFE8D9C0, 0xFFF6D5DA, 0xFFD1566E, 0xFFC0392B, 0xFFE67E22, 0xFFE8B04B, 0xFFF2D96B,
     0xFFA9C5A0, 0xFF3F7D58, 0xFF2A7F86, 0xFF9CC8E3, 0xFF2F5D9E, 0xFF14233F, 0xFF6B4C93, 0xFF6B4A2F, 0xFF2B2B2B, 0xFF000000
 ).map { it.toInt() }
 
@@ -142,7 +142,7 @@ fun MapPreview(
     val pan by rememberUpdatedState(onPan)
     val radius by rememberUpdatedState(radiusM)
     Box(
-        modifier.clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surfaceVariant)
+        modifier.clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceVariant)
             .pointerInput(Unit) {
                 detectDragGestures { change, drag ->
                     change.consume()
