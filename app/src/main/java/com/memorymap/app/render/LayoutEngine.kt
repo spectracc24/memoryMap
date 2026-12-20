@@ -50,7 +50,7 @@ object LayoutEngine {
         val inner = Box(m + hInset, m + vInset, max(m + hInset + 1f, w - m - hInset), max(m + vInset + 1f, h - m - vInset))
 
         val tw = if (c.hasTitle || c.hasPlace) 0.14f else 0f
-        val pw = if (c.photoCount > 0) 0.15f + (if (c.hasCaptions) 0.03f else 0f) else 0f
+        val pw = if (c.photoCount > 0) (0.19f + (c.photoCount - 1).coerceAtLeast(0) * 0.032f + (if (c.hasCaptions) 0.04f else 0f)).coerceAtMost(0.38f) else 0f
         val anyBody = c.hasDate || c.hasStory || c.hasQuote || c.hasExtra || c.hasCoords
         val bw = if (!anyBody) 0f else 0.07f + (if (c.hasStory) 0.13f else 0f) + (if (c.hasQuote) 0.06f else 0f) + (if (c.hasExtra) 0.02f else 0f)
 
@@ -72,7 +72,7 @@ object LayoutEngine {
             val mapRaw = Box(inner.l, inner.t, inner.l + inner.w * frac - (if (hasText) g else 0f), inner.b)
             val col = Box(mapRaw.r + g * 1.5f, inner.t, max(mapRaw.r + g * 1.5f, inner.r), inner.b)
             val tw2 = if (tw > 0f) 0.2f else 0f
-            val pw2 = if (pw > 0f) 0.3f else 0f
+            val pw2 = if (pw > 0f) 0.42f else 0f
             val bw2 = if (bw > 0f) max(0.3f, 1f - tw2 - pw2) else 0f
             val parts = stackBoxes(col, g, listOf(tw2, pw2, bw2))
             titleBox = parts[0]; photoRegion = parts[1]; bodyBox = parts[2]
