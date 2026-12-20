@@ -25,7 +25,7 @@ private fun c(v: Long): Int = v.toInt()
 
 object MapStyles {
     val all = listOf(
-        MapStyle("minimal", R.string.style_minimal, c(0xFFF6F3EC), c(0xFFDDE7D3), c(0xFFCFDDC2), c(0xFFEBE3CF), c(0xFFC9DDEA), c(0xFF2F2F2F), c(0xFF77726B), null, c(0xFF6A8CA3)),
+        MapStyle("minimal", R.string.style_minimal, c(0xFFFAF7F2), c(0xFFE5E8DF), c(0xFFD7DED2), c(0xFFF0E9DC), c(0xFFD8E5E9), c(0xFF24475A), c(0xFF87949A), null, c(0xFF6F8B98)),
         MapStyle("mono", R.string.style_mono, c(0xFFFFFFFF), c(0xFFF0F0F0), c(0xFFE6E6E6), c(0xFFF7F7F7), c(0xFFD9D9D9), c(0xFF000000), c(0xFF444444), null, c(0xFF000000)),
         MapStyle("vintage", R.string.style_vintage, c(0xFFEBDDBB), c(0xFFD4C896), c(0xFFC4B87F), c(0xFFE2CF9B), c(0xFFA8C0BC), c(0xFF8B5E3C), c(0xFFA3805C), null, c(0xFF6B4A2F)),
         MapStyle("watercolor", R.string.style_watercolor, c(0xFFFAF6EE), c(0xFFB9D8B0), c(0xFFA5CFA0), c(0xFFF2DDB5), c(0xFF9CC8E3), c(0xFFD98B7A), c(0xFFE9B7A8), null, c(0xFF7FB1D1), wash = true, widthScale = 1.15f),
