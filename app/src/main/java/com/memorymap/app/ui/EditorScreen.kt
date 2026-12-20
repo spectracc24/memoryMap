@@ -153,7 +153,7 @@ fun EditorScreen(onBack: () -> Unit, onExport: (String) -> Unit, onChangeLocatio
                     IconButton(onClick = { vm.undo() }, enabled = vm.canUndo) { Icon(Icons.AutoMirrored.Filled.Undo, stringResource(R.string.action_undo)) }
                     IconButton(onClick = { vm.redo() }, enabled = vm.canRedo) { Icon(Icons.AutoMirrored.Filled.Redo, stringResource(R.string.action_redo)) }
                     IconButton(onClick = { vm.saveNow(); scope.launch { snack.showSnackbar(savedMsg) } }) { Icon(Icons.Default.Save, stringResource(R.string.action_save_draft)) }
-                    FilledTonalButton(onClick = { vm.saveNow(); onExport(p.id) }, modifier = Modifier.padding(end = 8.dp)) { Text(stringResource(R.string.action_export)) }
+                    Button(onClick = { vm.saveNow(); onExport(p.id) }, modifier = Modifier.padding(end = 8.dp), shape = RoundedCornerShape(12.dp)) { Text(stringResource(R.string.action_export)) }
                 }
             )
         }
@@ -282,8 +282,8 @@ private fun TemplateTab(p: Project, map: MapData?, onPick: (String) -> Unit) {
             val selected = p.templateId == t.id
             Column(Modifier.width(112.dp).clickable { onPick(t.id) }) {
                 Box(
-                    Modifier.fillMaxWidth().aspectRatio(aspect).clip(RoundedCornerShape(8.dp))
-                        .border(BorderStroke(if (selected) 3.dp else 1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)), RoundedCornerShape(8.dp))
+                    Modifier.fillMaxWidth().aspectRatio(aspect).clip(RoundedCornerShape(12.dp))
+                        .border(BorderStroke(if (selected) 2.dp else 1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant), RoundedCornerShape(12.dp))
                         .background(MaterialTheme.colorScheme.surfaceVariant)
                 ) { img?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) } }
                 Text(stringResource(t.nameRes), style = MaterialTheme.typography.bodyMedium, maxLines = 1, modifier = Modifier.padding(top = 4.dp))
@@ -373,7 +373,7 @@ private fun PhotosTab(vm: EditorViewModel, p: Project) {
                 }
                 Box(
                     Modifier.size(64.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceVariant)
-                        .border(BorderStroke(if (i == idx) 3.dp else 1.dp, if (i == idx) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)), RoundedCornerShape(10.dp))
+                        .border(BorderStroke(if (i == idx) 2.dp else 1.dp, if (i == idx) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant), RoundedCornerShape(12.dp))
                         .clickable { vm.selectedPhoto = i }
                 ) { thumb?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) } }
             }
