@@ -110,7 +110,7 @@ Open the failed run, expand the red step and read the first `e: file.kt: (line, 
 
 * A Kotlin compile error: edit that line on GitHub (pencil icon) and commit; the workflow reruns. If you paste me the log
   excerpt, I can give the exact fix.
-* "SDK location not found" / license errors: the workflow uses `android-actions/setup-android`, which accepts licenses; rerun once.
+* "SDK location not found" / license errors: the workflow accepts SDK licenses with the runner's own sdkmanager; rerun once.
 * Version mismatches after a long time: update the versions in `build.gradle.kts` / `app/build.gradle.kts` (AGP, Kotlin, Compose BOM).
 
 ## License

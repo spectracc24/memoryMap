@@ -19,7 +19,7 @@ object NetConfig {
      * The OpenStreetMap Foundation's Nominatim and the public Overpass servers require an identifying
      * User-Agent. EDIT THE URL BELOW to point at your own repository or a contact page.
      */
-    const val USER_AGENT = "MemoryMap-Android/1.0 (+https://github.com/spectracc24/memoryMap)"
+    const val USER_AGENT = "MemoryMap-Android/1.0 (+https://github.com/YOUR-NAME/memory-map)"
     val overpassEndpoints = listOf(
         "https://overpass-api.de/api/interpreter",
         "https://overpass.kumi.systems/api/interpreter"
