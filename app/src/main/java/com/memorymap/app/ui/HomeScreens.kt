@@ -25,11 +25,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.PhotoLibrary
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.PhotoLibrary
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -95,7 +95,7 @@ fun HomeScreen(onCreate: () -> Unit, onOpen: (String) -> Unit, onSettings: () ->
             Column(Modifier.padding(top = 8.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
-                    IconButton(onClick = onSettings) { Icon(Icons.Default.Settings, stringResource(R.string.settings_title)) }
+                    IconButton(onClick = onSettings) { Icon(Icons.Outlined.Settings, stringResource(R.string.settings_title)) }
                 }
                 Text(stringResource(R.string.home_tagline), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(16.dp))
@@ -142,7 +142,7 @@ fun HomeScreen(onCreate: () -> Unit, onOpen: (String) -> Unit, onSettings: () ->
 private fun EmptyState() {
     Column(Modifier.fillMaxWidth().padding(vertical = 32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(96.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
-            Icon(Icons.Default.Map, null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.primary)
+            Icon(Icons.Outlined.Map, null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.primary)
         }
         Spacer(Modifier.height(16.dp))
         Text(stringResource(R.string.home_empty_title), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
@@ -170,7 +170,7 @@ private fun ProjectCard(p: Project, onClick: () -> Unit, onRename: () -> Unit, o
                     color = MaterialTheme.colorScheme.outline)
             }
             Box {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, null) }
+                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, null) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     DropdownMenuItem(text = { Text(stringResource(R.string.action_rename)) }, onClick = { menu = false; onRename() })
                     DropdownMenuItem(text = { Text(stringResource(R.string.action_duplicate)) }, onClick = { menu = false; onDuplicate() })
@@ -190,8 +190,8 @@ fun OnboardingScreen(onDone: () -> Unit) {
     val pages = remember {
         listOf(
             Page(Icons.Default.Map, R.string.ob1_title, R.string.ob1_body),
-            Page(Icons.Default.PhotoLibrary, R.string.ob2_title, R.string.ob2_body),
-            Page(Icons.Default.Palette, R.string.ob3_title, R.string.ob3_body)
+            Page(Icons.Outlined.PhotoLibrary, R.string.ob2_title, R.string.ob2_body),
+            Page(Icons.Outlined.Palette, R.string.ob3_title, R.string.ob3_body)
         )
     }
     var index by remember { mutableIntStateOf(0) }
